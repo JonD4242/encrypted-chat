@@ -1,0 +1,9 @@
+# runtime secrets / state (never commit these)
+identity_*.key
+known_peers_*.json
+contacts_*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
