@@ -121,7 +121,44 @@ session.
 The first-contact MITM is mitigated but not eliminated without out-of-band
 verification. There is no offline delivery — both parties must be online.
 
-## 4. How I Used AI
+## 4. Live Demonstrations
+
+The client was demonstrated against the course relay server
+(`167.172.239.107`), which runs special ports that attack the traffic. These
+are real captures of two clients (`diaz-alice` and `diaz-bob`) talking through
+it.
+
+**Relay sees only ciphertext.** On the relay-view port, Alice's window shows the
+exact line the relay forwarded — a base64 ciphertext blob — while Bob's window
+shows the same message decrypted. The relay never sees the plaintext.
+
+![Relay sees only ciphertext](demos/demo_relay_ciphertext_alice.png)
+
+![Bob decrypts the message](demos/demo_decrypted_bob.png)
+
+**Tampering detected.** This port alters every message after the first five. Bob
+accepts the early messages, then rejects each altered one because the
+ChaCha20-Poly1305 authentication tag fails.
+
+![Tampered messages rejected](demos/demo_tamper_rejected.png)
+
+**Replay detected.** This port delivers later messages twice. Bob accepts each
+message once and rejects the duplicate by its sequence number.
+
+![Replayed messages rejected](demos/demo_replay_rejected.png)
+
+**Teardown and re-establish.** A session is quit, then both clients reconnect and
+run a fresh handshake to establish a new secure session.
+
+![Session teardown and reconnect](demos/demo_teardown_reconnect.png)
+
+**Identity-key change handled.** Alice generates a new identity key and
+reconnects. Bob still has her original key pinned, so his client detects the
+mismatch and aborts the handshake — the protection TOFU provides.
+
+![Identity-key change detected](demos/demo_keychange_detected.png)
+
+## 5. How I Used AI
 
 AI assistance was permitted for this project, and I used it as a tool while
 keeping ownership of the design decisions. Specifically:
@@ -136,7 +173,7 @@ keeping ownership of the design decisions. Specifically:
   tamper rejection, matching safety numbers, and multi-device fan-out) — and I
   made the final decisions about the protocol and how each feature works.
 
-## 5. References
+## 6. References
 
 - Paar, C. and Pelzl, J., *Understanding Cryptography*.
 - Python `cryptography` library documentation (Ed25519, X25519, HKDF,
