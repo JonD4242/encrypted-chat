@@ -35,6 +35,9 @@ cryptographic primitives are implemented by hand.
 - **Multi-device contacts** — group several usernames under one contact; messages fan out
   to every device, each with its own ratchet session.
 
+For a full explanation of the protocol, design decisions, and security
+analysis, see the [project write-up](docs/WRITEUP.md).
+
 ## Screenshots
 
 Identity verification — compare fingerprints and the safety number, then `/verify`:
